@@ -35,7 +35,10 @@ import modal
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 APP = "northbridge-aegis"
-URL = "https://rajatworkspace--northbridge-aegis.us-east.modal.run"
+_URL_FILE = pathlib.Path(__file__).with_name("aegis_url.txt")     # the app's address after a move to another workspace
+URL = (os.environ.get("AEGIS_PUBLIC_URL") or os.environ.get("ARGUS_URL")       # ARGUS_URL is baked into the images at deploy
+       or (_URL_FILE.read_text().strip() if _URL_FILE.exists() else "")
+       or "https://rajatworkspace--northbridge-aegis.us-east.modal.run")
 L7 = ROOT / "lectures" / "L6b-guardrails"
 SKIP = {"__pycache__", ".ipynb_checkpoints", "shots", "logs", "qa", "node_modules", "cassettes", "legacy_ui", "tests_logs",
         "brainlab", "raglab", "wiki", "hephaestus", "daedalus"}
@@ -111,7 +114,8 @@ def class_cool():
 
 
 # ---------------------------------------------------------------------------------------------------- operator
-@app.function(secrets=[secret], timeout=300, image=modal.Image.debian_slim(python_version="3.11").pip_install("httpx"))
+@app.function(secrets=[secret], timeout=300,
+              image=modal.Image.debian_slim(python_version="3.11").pip_install("httpx").env({"ARGUS_URL": URL}))
 def op(cmd: str, reason: str = "", cap: float = 0, who: str = "") -> dict:
     import httpx
 
@@ -156,7 +160,7 @@ def admin(cmd: str = "status", reason: str = "", cap: float = 0, who: str = ""):
 
 
 # ---------------------------------------------------------------------------------------------------- client jobs
-client_image = (modal.Image.debian_slim(python_version="3.11").pip_install("httpx")
+client_image = (modal.Image.debian_slim(python_version="3.11").pip_install("httpx").env({"ARGUS_URL": URL})
                 .add_local_file(L7 / "experiments" / "aegis_lab.py", "/job/aegis_lab.py"))
 
 

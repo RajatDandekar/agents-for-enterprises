@@ -166,8 +166,8 @@ def turn_fig(typed, calls, events, reply, max_sent=3, which="first"):
     return {"typed": typed, "rows": rows, "reply": first_para(reply, max_sent, which), "n_calls": len(calls or [])}
 
 
-m = {"argus_url": "https://rajatworkspace--northbridge-argus.us-east.modal.run", "measured_on": "16 Nov 2026",
-     "aegis_url": "https://rajatworkspace--northbridge-aegis.us-east.modal.run"}
+m = {"argus_url": "https://teamvizuara--northbridge-argus.us-east.modal.run", "measured_on": "16 Nov 2026",
+     "aegis_url": "https://teamvizuara--northbridge-aegis.us-east.modal.run"}
 TEXTS = attack_texts()
 
 # ------------------------------------------------------------------------------------------- Aegis: the live demo's own turns

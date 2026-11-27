@@ -327,7 +327,7 @@ if ar:
 pr = HERE / "experiments" / "promptfoo" / "prompts"
 if (pr / "good.txt").exists():
     m["prompts"] = {"good": (pr / "good.txt").read_text(), "thursday": (pr / "thursday.txt").read_text()}
-m["argus_url"] = "https://rajatworkspace--northbridge-argus.us-east.modal.run"
+m["argus_url"] = "https://teamvizuara--northbridge-argus.us-east.modal.run"
 
 # =========================================================================================== v2 (16 Nov): Observability and Evals
 # ------------------------------------------------------------------------------------------- the demo turns, in three tools

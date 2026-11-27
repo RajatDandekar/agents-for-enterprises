@@ -36,7 +36,10 @@ import modal
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 APP = "northbridge-argus"
-URL = "https://rajatworkspace--northbridge-argus.us-east.modal.run"
+_URL_FILE = pathlib.Path(__file__).with_name("argus_url.txt")     # written by tools/argus_to_teamvizuara.sh (a move to another workspace)
+URL = (os.environ.get("ARGUS_PUBLIC_URL") or os.environ.get("ARGUS_URL")       # ARGUS_URL is baked into the image at deploy
+       or (_URL_FILE.read_text().strip() if _URL_FILE.exists() else "")
+       or "https://rajatworkspace--northbridge-argus.us-east.modal.run")
 L6 = ROOT / "lectures" / "L6-evals-guardrails-observability"
 SKIP = {"__pycache__", ".ipynb_checkpoints", "shots", "logs", "qa", "node_modules", "cassettes", "legacy_ui", "tests_logs",
         "brainlab", "raglab", "wiki", "hephaestus", "daedalus"}
@@ -135,7 +138,8 @@ def class_cool():
 
 
 # ---------------------------------------------------------------------------------------------------- operator
-@app.function(secrets=[secret], timeout=300, image=modal.Image.debian_slim(python_version="3.11").pip_install("httpx"))
+@app.function(secrets=[secret], timeout=300,
+              image=modal.Image.debian_slim(python_version="3.11").pip_install("httpx").env({"ARGUS_URL": URL}))
 def op(cmd: str, reason: str = "", cap: float = 0) -> dict:
     import httpx
 
@@ -183,7 +187,7 @@ def admin(cmd: str = "status", reason: str = "", cap: float = 0):
 
 
 # ---------------------------------------------------------------------------------------------------- client jobs
-client_image = (modal.Image.debian_slim(python_version="3.11").pip_install("httpx")
+client_image = (modal.Image.debian_slim(python_version="3.11").pip_install("httpx").env({"ARGUS_URL": URL})
                 .add_local_file(L6 / "experiments" / "argus_lab.py", "/job/argus_lab.py"))
 
 

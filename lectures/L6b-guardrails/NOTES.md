@@ -1,5 +1,51 @@
 # Lecture 7 · Guardrails and Red-Teaming · speaker notes (built 17 Nov 2026)
 
+## 22 Nov, class day: both apps now run in the Modal workspace `teamvizuara`
+
+The workspace `rajatworkspace` was disabled on 21 Nov (spend limit). Argus and Aegis were redeployed in `teamvizuara`.
+Wherever these notes or the slides' older text say `rajatworkspace`, read `teamvizuara`.
+
+- **Aegis:** `https://teamvizuara--northbridge-aegis.us-east.modal.run` · **Argus:** `https://teamvizuara--northbridge-argus.us-east.modal.run`
+  (the notebooks' "Notebook key" still comes from Argus and carries the new address).
+- Every admin command needs the workspace in front:
+  `MODAL_PROFILE=teamvizuara /Users/raj/.venv/bin/modal run deploy/aegis_modal.py::admin --cmd status|warm|cool|cap|instructor ...`
+- Checked on 22 Nov: the API test passed 39 of 39 on the new Aegis; it is warmed; the slides' links point at the new
+  addresses; the deck is unlocked on the slides site (94 slides).
+- **Daily cap:** Aegis starts at US$15 a day for the whole class and US$2.50 a student. Raise it before class:
+  `... --cmd cap --cap 80`.
+- **Inbox demo:** the new workspace has only the mailbox's host and label, no sign-in. `bash tools/aegis_mailbox_secret.sh`
+  now targets `teamvizuara`; run it once to use the real inbox. Without it, teach the demo on "sandbox".
+- This Aegis is new: the wall is empty, and the test labs of 18 Nov are gone with the old workspace.
+
+---
+
+## 19 Nov revision: the red-teaming part is compact (94 slides)
+
+Part 3 went from 25 slides to 15. Slides 1 to 72 are unchanged; the numbers in the 18 Nov section below are right up to
+72. From 73 on, use this list:
+
+73 Part 3 divider · 74 An attack is data (now also defines "red team") · 75 The attack library · 76 OWASP, both lists in
+one table (only the risks we attack) · 77 Attack success rate · 78 Three that worked · 79 With every guard on: which
+guard did the work (the record table) · 80 Zero at what price · 81 A red team from scratch · 82 What it found ·
+83 The tools teams use (promptfoo, garak, PyRIT, Petri in one table, with what the first two found here) ·
+84 NB7d · 85 Aegis, your turn 2 (with the class wall's picture) · 86 The landscape · 87 Check, Part 3 ·
+88 The whole process · 89 Design choices · 90 Henrik's answers · 91 Four notebooks · 92 A7 · 93 Further reading · 94 Next.
+
+**Removed, and where the point went.** What a red team is (its definition is on 74) · the second OWASP slide (merged
+into 76) · the base64 attack step by step (one card on 78) · "who stopped each of the twenty" (the record table on 79
+says it) · promptfoo, promptfoo's results, garak, other tools (one table on 83; the DeepTeam story is no longer on a
+slide: Claude declined that library's own rewriting instructions, so we used garak) · The class wall (its picture is on
+85) · Check before you adopt (one sentence on 86: four of those tools changed owner in nine months) · Guardrails in
+practice (the flowchart on 88 and the table on 89 cover it). The removed slides are in git history (commit `c47bac2`).
+
+**The inbox demo, as set up on 19 Nov.** The label "Northbridge AP" exists in the mailbox. The demo invoice is a draft
+addressed to yourself: send it, then put it under the label. `bash tools/aegis_mailbox_secret.sh` now does everything
+else in one run: it signs in from this machine first and lists what Aegis would read (nothing is stored if that fails),
+stores the secret, redeploys Aegis, then asks for the name you joined with and marks that lab as the instructor's. The
+live e-mail's sender is your own address, not the look-alike Voltway address of slide 39; the body is the same.
+
+---
+
 ## 18 Nov revision: read this first (104 slides; the sections further down still use the 17 Nov numbers)
 
 **What changed, in one paragraph.** The live app for this lecture is now **Aegis**, a separate app from Argus (Argus stays

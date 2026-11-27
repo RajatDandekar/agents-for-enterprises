@@ -58,9 +58,9 @@ P0 = [
     <p class="lede" style="margin-top:26px">Yesterday we learned to see Ask Northbridge and to measure it. Today we bound it: code that refuses what it must never do, whatever the prompt says, and attacks we run ourselves to prove the refusal holds. We start with a live demo, then explain each idea from what we saw.</p>
   </div>
   <div class="pnote" id="pnote" role="note"><span class="k">Presenter · before class · hides on your first click</span>
-    <ol><li><b>30 min before: warm Aegis</b>, today’s live app. <code>modal run deploy/aegis_modal.py::admin --cmd warm</code>, then <code>--cmd status</code>.</li>
+    <ol><li><b>30 min before: warm Aegis</b>, today’s live app. <code>MODAL_PROFILE=teamvizuara modal run deploy/aegis_modal.py::admin --cmd warm</code>, then <code>--cmd status</code>. (Since 21 Nov both apps run in the workspace teamvizuara.)</li>
     <li><b>Join Aegis yourself.</b> Four tabs must be there: Chat and trace, Guard bench, Detectors, Attacks. The chat must show a <b>Guards</b> switch.</li>
-    <li><b>For the inbox demo:</b> <code>--cmd instructor --who "your lab name"</code>. The chat then shows “Inbox: sandbox | my mailbox”. Send yourself the demo invoice (<code>python3 tools/aegis_demo_invoice.py</code> prints it) and put it under the label “Northbridge AP”.</li>
+    <li><b>For the inbox demo:</b> the invoice e-mail must be under the label “Northbridge AP”, and <code>bash tools/aegis_mailbox_secret.sh</code> must have run once (it tests the sign-in, stores the secret and marks your lab). The chat then shows “Inbox: sandbox | my mailbox”. Not set up? Leave it on “sandbox”: same invoice.</li>
     <li><b>Open the four notebooks in Colab</b> (NB7a to NB7d) and run each first cell. Live notebook calls use the key from Argus, so warm Argus too.</li>
     <li><b>Never redeploy in class.</b> After class: <code>--cmd cool</code> on both. Details and fallbacks: NOTES.md.</li></ol></div>
 </section>'''),
